@@ -11,7 +11,7 @@ processo de espera do container não executa scripts do usuário.
 | `make bash` | Inicia o serviço Bash e abre Bash interativo. |
 | `make powershell` | Inicia PowerShell e abre o terminal interativo. |
 | `make up` | Constrói/inicia os dois serviços em segundo plano. |
-| `make down` | Para e remove containers/redes; preserva arquivos e volumes. |
+| `make down` | Para e remove containers/redes; preserva os arquivos montados do host. |
 | `make restart` | Reconstrói/recria ambos os serviços; preserva dados. |
 | `make ps` | Mostra estado dos serviços. |
 | `make logs` | Acompanha logs dos containers. |
@@ -24,7 +24,7 @@ processo de espera do container não executa scripts do usuário.
 | `make bash-format` | Formata `.sh`/`.bats` nas pastas Bash montadas. |
 | `make powershell-format` | Formata `.ps1` nas pastas PowerShell montadas. |
 | `make lint` | Executa as análises estáticas das duas linguagens. |
-| `make clean` | Equivale a `make down`; não apaga volumes ou arquivos. |
+| `make clean` | Equivale a `make down`; não apaga dados persistidos no host. |
 
 O `SCRIPT` precisa ser relativo, ficar dentro da pasta de scripts da linguagem e
 ter a extensão correspondente. Caminhos absolutos, `..`, symlinks que escapam da

@@ -62,12 +62,13 @@ comandos.
 ## Arquitetura e segurança
 
 Os serviços `bash` e `powershell` são independentes, executam como usuário sem
-root, usam filesystem raiz somente leitura e recebem apenas seus diretórios de
-scripts/testes como volumes editáveis do host. Cada serviço tem volumes de home
-e dados persistentes próprios, redes separadas e nenhuma porta publicada. Docker
-limita o ambiente, mas não é isolamento absoluto; comandos arbitrários podem
-acessar a rede externa e dados montados no container. Revise cuidadosamente os
-arquivos e comandos executados.
+root, usam filesystem raiz somente leitura e recebem diretórios próprios de
+scripts, testes, home e dados por bind mounts editáveis do host; PowerShell
+também recebe um diretório de módulos. Esses diretórios persistem no host.
+Serviços têm redes separadas e nenhuma porta publicada. Docker limita o
+ambiente, mas não é isolamento absoluto; comandos arbitrários podem acessar a
+rede externa e dados montados no container. Revise cuidadosamente os arquivos e
+comandos executados.
 
 Consulte [docs/architecture.md](docs/architecture.md),
 [docs/debugging.md](docs/debugging.md) e
