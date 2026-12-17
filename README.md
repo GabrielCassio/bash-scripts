@@ -3,7 +3,8 @@
 Um laboratório progressivo para estudar Bash e PowerShell por meio de exercícios,
 comparações, laboratórios e projetos executados em ambientes reproduzíveis.
 
-> **Status:** ambientes isolados e verificações de qualidade em implementação.
+> **Status:** arquitetura, ambientes e governança implementados. A qualidade está
+> configurada, com validação PowerShell/GitHub Actions ainda pendente.
 > Consulte [docs/testing.md](docs/testing.md) para os comandos disponíveis.
 
 ## Objetivos
@@ -34,20 +35,24 @@ conteúdo didático ──> laboratórios e projetos
 
 ## Roadmap de implementação
 
-1. **Arquitetura:** definir a estrutura e as responsabilidades do repositório.
-2. **Infraestrutura:** preparar ambientes Docker independentes e comandos comuns.
-3. **Qualidade:** configurar análise estática, testes e integração contínua.
-4. **Governança:** documentar contribuição, segurança e templates do GitHub.
-5. **Conteúdo didático:** construir fundamentos e exercícios equivalentes.
-6. **Prática aplicada:** adicionar laboratórios e projetos graduais.
-7. **Validação:** testar ambientes, fluxos, links e documentação.
+1. **Concluído — Arquitetura:** estrutura e responsabilidades do repositório.
+2. **Concluído — Infraestrutura:** ambientes Docker independentes e comandos comuns.
+3. **Implementado — Qualidade:** ferramentas, testes básicos e workflows; a execução
+   de Actions pode depender de aprovação do mantenedor e o build PowerShell exige
+   acesso à PowerShell Gallery.
+4. **Concluído — Governança:** guias, políticas e templates do GitHub.
+5. **Próximo — Conteúdo didático:** fundamentos e exercícios equivalentes.
+6. **Pendente — Prática aplicada:** laboratórios e projetos graduais.
+7. **Pendente — Validação final:** ambientes, fluxos, links e documentação.
 
-As fases serão implementadas e validadas incrementalmente; a estrutura planejada
-não implica que componentes ainda não listados estejam disponíveis.
+As fases são implementadas e validadas incrementalmente; a estrutura planejada
+não implica que componentes ainda não listados estejam disponíveis. Consulte
+[CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) e
+[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) para colaborar com o projeto.
 
 ## Acompanhamento
 
-O acompanhamento será manual e baseado em checklists Markdown por módulo.
-Consulte [docs/architecture.md](docs/architecture.md) para as convenções
-definidas nesta fase. Os guias de uso e contribuição serão adicionados nas
-respectivas fases.
+O acompanhamento é manual, com checklists Markdown planejados por módulo.
+Consulte [docs/architecture.md](docs/architecture.md) para a arquitetura,
+[docs/contribution-guide.md](docs/contribution-guide.md) para o fluxo de revisão
+e [docs/conventions.md](docs/conventions.md) para padrões de conteúdo.

@@ -138,12 +138,13 @@ comparável; diferenças de plataforma serão declaradas em vez de escondidas.
 2. **Infraestrutura (implementada):** iniciar e encerrar cada container
    independentemente, executar comandos e verificar que o código é somente para
    leitura e que os volumes de dados persistem.
-3. **Qualidade (implementação em validação):** configurar análise estática,
-   testes básicos e workflows independentes para Bash, PowerShell e validação
-   do repositório. Conteúdo didático e testes associados continuam para as
-   fases seguintes.
-4. **Governança:** alinhar guias e templates com os comandos efetivamente
-   disponíveis.
+3. **Qualidade (implementada, validação externa pendente):** configurar análise
+   estática, testes básicos e workflows independentes para Bash, PowerShell e
+   validação do repositório. A execução no GitHub pode exigir aprovação do
+   mantenedor; o PowerShell Gallery precisa estar acessível para construir o
+   container.
+4. **Governança (implementada):** manter políticas, formulários, templates e
+   guias alinhados com os comandos e o escopo efetivamente disponíveis.
 5. **Conteúdo:** começar pelos fundamentos; cada exemplo executável deve ter
    documentação e validação antes de ampliar a trilha.
 6. **Laboratórios e projetos:** adicionar apenas cenários isolados e verificáveis.
@@ -151,6 +152,7 @@ comparável; diferenças de plataforma serão declaradas em vez de escondidas.
    links, referências e consistência documental.
 
 Uma fase não deve ser declarada concluída até que seus critérios tenham sido
-verificados. A infraestrutura foi validada com builds e execução local dos dois
-containers; instalação de ferramentas de qualidade, testes automatizados e
-workflows permanece pendente das fases correspondentes.
+verificados. Os dois containers foram construídos e exercitados localmente. Bash,
+testes do validador, configuração Compose e arquivos de workflow foram validados;
+a execução PowerShell ainda depende de acesso à PowerShell Gallery e aprovação
+das execuções de Actions no repositório.

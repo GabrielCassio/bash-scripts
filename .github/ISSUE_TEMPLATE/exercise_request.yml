@@ -1,0 +1,57 @@
+name: Sugerir um exercício
+description: Proponha um exercício novo para uma trilha do laboratório.
+title: "[Exercício]: "
+body:
+  - type: input
+    id: title
+    attributes:
+      label: Título sugerido
+    validations:
+      required: true
+  - type: dropdown
+    id: language
+    attributes:
+      label: Linguagem
+      options:
+        - Bash
+        - PowerShell
+        - Equivalente em ambas
+    validations:
+      required: true
+  - type: input
+    id: module
+    attributes:
+      label: Módulo relacionado
+      placeholder: "Fundamentos, intermediário, avançado ou proposta de novo módulo"
+    validations:
+      required: true
+  - type: dropdown
+    id: difficulty
+    attributes:
+      label: Nível de dificuldade
+      options:
+        - Easy
+        - Medium
+        - Hard
+        - Expert
+    validations:
+      required: true
+  - type: textarea
+    id: objective
+    attributes:
+      label: Objetivo de aprendizagem
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Descrição do exercício
+      description: Inclua contexto, requisitos e critérios de aceitação.
+    validations:
+      required: true
+  - type: textarea
+    id: concepts
+    attributes:
+      label: Conceitos envolvidos
+    validations:
+      required: true

@@ -1,0 +1,58 @@
+name: Propor um laboratório
+description: Sugira uma atividade prática baseada em um cenário controlado.
+title: "[Laboratório]: "
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Nome do laboratório
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Área técnica
+      options:
+        - Filesystem
+        - Processos
+        - Networking
+        - Administração de sistemas
+        - Processamento de dados
+        - APIs
+        - DevOps
+        - Cybersecurity defensiva em ambiente controlado
+        - Outra
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problema abordado
+    validations:
+      required: true
+  - type: textarea
+    id: objectives
+    attributes:
+      label: Objetivos
+    validations:
+      required: true
+  - type: textarea
+    id: prerequisites
+    attributes:
+      label: Pré-requisitos
+    validations:
+      required: true
+  - type: textarea
+    id: tools
+    attributes:
+      label: Ferramentas necessárias
+      description: Indique versões e se há dependências de host ou container.
+    validations:
+      required: true
+  - type: checkboxes
+    id: authorization
+    attributes:
+      label: Segurança
+      options:
+        - label: O laboratório opera em ambiente local/simulado ou explicitamente autorizado.
+          required: true
