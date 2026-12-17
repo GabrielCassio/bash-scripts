@@ -14,3 +14,9 @@
   command -v curl
   command -v nano
 }
+
+@test "user files are writable without root privileges" {
+  [ "$(id -u)" -ne 0 ]
+  [ -w "${BATS_TEST_DIRNAME}/../scripts" ]
+  [ -w /lab-data ]
+}

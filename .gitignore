@@ -3,3 +3,14 @@ __pycache__/
 .pytest_cache/
 .coverage
 *.log
+.env
+bash/home/*
+!bash/home/README.md
+bash/data/*
+!bash/data/README.md
+powershell/home/*
+!powershell/home/README.md
+powershell/data/*
+!powershell/data/README.md
+powershell/modules/*
+!powershell/modules/README.md

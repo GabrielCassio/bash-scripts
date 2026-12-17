@@ -24,8 +24,8 @@ services:
     volumes:
       - ./bash/scripts:/workspace/bash/scripts
       - ./bash/tests:/workspace/bash/tests
-      - bash-home:/home/sandbox
-      - bash-lab-data:/lab-data
+      - ./bash/home:/home/sandbox
+      - ./bash/data:/lab-data
     networks:
       - bash-network
 
@@ -55,18 +55,12 @@ services:
       - ./powershell/scripts:/workspace/powershell/scripts
       - ./powershell/tests:/workspace/powershell/tests
       - ./powershell/modules:/workspace/powershell/modules
+      - ./powershell/home:/home/sandbox
+      - ./powershell/data:/lab-data
       - ./environments/scripts/Invoke-PesterTests.ps1:/opt/sandbox/Invoke-PesterTests.ps1:ro
       - ./environments/scripts/Format-PowerShell.ps1:/opt/sandbox/Format-PowerShell.ps1:ro
-      - powershell-home:/home/sandbox
-      - powershell-lab-data:/lab-data
     networks:
       - powershell-network
-
-volumes:
-  bash-home:
-  bash-lab-data:
-  powershell-home:
-  powershell-lab-data:
 
 networks:
   bash-network:

@@ -48,10 +48,10 @@ docker compose logs --follow
 docker compose down
 ```
 
-Os volumes nomeados de home e `/lab-data` sobrevivem a `down`, `clean` e
-`restart`. A remoção manual com `docker compose down --volumes` é destrutiva e
-não é usada pelos targets Make. Scripts, testes e módulos montados no host
-persistem como arquivos normais.
+Scripts, testes, home, dados e módulos montados no host persistem após `down`,
+`clean` e `restart`. Conteúdo gerado nos diretórios `home/`, `data/` e
+`powershell/modules/` é ignorado pelo Git, salvo os READMEs de orientação.
+`clean` não remove esses arquivos.
 
 ## Criar e instalar ferramentas
 

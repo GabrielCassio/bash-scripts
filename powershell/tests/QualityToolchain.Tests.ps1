@@ -10,4 +10,10 @@ Describe 'PowerShell sandbox toolchain' {
     It 'has PSScriptAnalyzer installed' {
         Get-Module -Name PSScriptAnalyzer -ListAvailable | Should -Not -BeNullOrEmpty
     }
+
+    It 'runs as a non-root user with persistent workspaces' {
+        [Environment]::UserName | Should -Not -Be 'root'
+        Test-Path /workspace/powershell/scripts | Should -BeTrue
+        Test-Path /lab-data | Should -BeTrue
+    }
 }

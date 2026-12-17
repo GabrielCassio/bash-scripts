@@ -2,7 +2,9 @@
 	bash-run powershell-run bash-test powershell-test bash-lint powershell-lint \
 	bash-format powershell-format lint clean validate-repository repository-test
 
-export SCRIPT
+SANDBOX_UID ?= $(shell id -u 2>/dev/null || echo 1000)
+SANDBOX_GID ?= $(shell id -g 2>/dev/null || echo 1000)
+export SCRIPT SANDBOX_UID SANDBOX_GID
 
 BASH_RUN = docker compose run --rm --no-deps --entrypoint bash bash
 POWERSHELL_RUN = docker compose run --rm --no-deps --entrypoint pwsh powershell
@@ -54,7 +56,7 @@ bash-lint:
 	$(BASH_RUN) -euc 'find . ../tests -type f \( -name "*.sh" -o -name "*.bats" \) -print0 | xargs -0 -r shellcheck; find . ../tests -type f \( -name "*.sh" -o -name "*.bats" \) -print0 | xargs -0 -r shfmt -d -i 2'
 
 powershell-lint:
-	$(POWERSHELL_RUN) -NoLogo -NoProfile -Command '$files = @(Get-ChildItem -Path . ../tests -Filter "*.ps1" -File -Recurse -ErrorAction SilentlyContinue); if ($files.Count -gt 0) { Invoke-ScriptAnalyzer -Path $files.FullName -EnableExit } else { Write-Host "No PowerShell scripts found; skipping." }'
+	$(POWERSHELL_RUN) -NoLogo -NoProfile -Command '$$files = @(Get-ChildItem -Path . ../tests -Filter "*.ps1" -File -Recurse -ErrorAction SilentlyContinue); if ($$files.Count -gt 0) { Invoke-ScriptAnalyzer -Path $$files.FullName -EnableExit } else { Write-Host "No PowerShell scripts found; skipping." }'
 
 bash-format:
 	$(BASH_RUN) -euc 'find . ../tests -type f \( -name "*.sh" -o -name "*.bats" \) -print0 | xargs -0 -r shfmt -w -i 2'

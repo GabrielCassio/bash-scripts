@@ -24,10 +24,11 @@ Ambos os containers executam como usuários sem root. `SANDBOX_UID` e
 arquivos editados pertençam ao usuário Linux do host. Defina esses valores no
 ambiente antes de construir as imagens se os IDs forem diferentes.
 
-Somente diretórios de scripts e testes são bind-mounted read-write. Módulos
-PowerShell possuem um bind mount separado. Homes e `/lab-data` são volumes
-nomeados distintos por serviço e persistem após parar/remover containers. A
-raiz do container é somente leitura, com `/tmp` temporário.
+Somente diretórios explícitos de scripts, testes, home, dados e módulos
+PowerShell são bind-mounted read-write. Esses bind mounts persistem como arquivos
+normais no host após parar/remover containers. Conteúdo gerado em `home/`, `data/`
+e módulos baixados é ignorado pelo Git, preservando apenas os READMEs de
+orientação. A raiz do container é somente leitura, com `/tmp` temporário.
 
 Cada serviço está em uma rede bridge separada e não compartilha rede com o outro.
 Não há portas publicadas nem socket Docker montado. Há conectividade de saída

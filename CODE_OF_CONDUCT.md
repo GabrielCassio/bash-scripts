@@ -2,7 +2,7 @@
 
 ## Nosso compromisso
 
-Queremos que o laboratório e seus espaços de colaboração sejam acolhedores,
+Queremos que o sandbox e seus espaços de colaboração sejam acolhedores,
 respeitosos e livres de assédio para todas as pessoas, independentemente de
 experiência, identidade, origem, condição ou forma de expressão.
 
