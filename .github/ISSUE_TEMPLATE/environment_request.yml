@@ -1,0 +1,43 @@
+name: Solicitar uma ferramenta ou ajuste de ambiente
+description: Proponha uma dependência ou alteração na infraestrutura do sandbox.
+title: "[Ambiente]: "
+body:
+  - type: input
+    id: tool
+    attributes:
+      label: Ferramenta ou recurso solicitado
+    validations:
+      required: true
+  - type: dropdown
+    id: language
+    attributes:
+      label: Ambiente
+      options:
+        - Bash/Linux
+        - PowerShell/Linux
+        - Ambos
+        - Docker Compose/Make
+        - CI
+    validations:
+      required: true
+  - type: textarea
+    id: justification
+    attributes:
+      label: Justificativa e caso de uso
+      description: Explique por que a ferramenta é necessária para o ambiente pessoal de scripts.
+    validations:
+      required: true
+  - type: textarea
+    id: compatibility
+    attributes:
+      label: Compatibilidade
+      description: Indique sistema operacional, versões, arquitetura e dependências conhecidas.
+    validations:
+      required: true
+  - type: textarea
+    id: security
+    attributes:
+      label: Impacto de segurança e permissões
+      description: Informe privilégios, conectividade, arquivos montados ou portas necessários.
+    validations:
+      required: true

@@ -1,51 +1,41 @@
 # Pull Request
 
-## Título da alteração
-<!-- Resumo curto e descritivo -->
-
 ## Descrição e motivação
-<!-- O que mudou e por que essa alteração é necessária? -->
+<!-- Explique a alteração de infraestrutura ou documentação. -->
 
-## Tipo de contribuição
-- [ ] Exercício
-- [ ] Laboratório ou projeto
+## Tipo de alteração
 - [ ] Correção
+- [ ] Ambiente/dependências
+- [ ] CI
 - [ ] Documentação
-- [ ] Infraestrutura/CI
 - [ ] Outro:
 
-## Linguagem afetada
-- [ ] Bash
-- [ ] PowerShell
-- [ ] Ambas
-- [ ] Não aplicável
+## Ambiente afetado
+- [ ] Bash/Linux
+- [ ] PowerShell/Linux
+- [ ] Docker Compose/Make
+- [ ] GitHub Actions
+- [ ] Documentação
 
-## Issue relacionada
-<!-- Closes #123 / Relates to #123 -->
-
-## Alterações realizadas
-<!-- Liste as mudanças principais -->
+## Arquivos modificados
+<!-- Liste os caminhos principais. Não inclua scripts pessoais do usuário. -->
 
 ## Testes executados
-<!-- Comandos e resultados reais; indique limitações -->
+<!-- Informe comandos e resultados reais, incluindo limitações. -->
 
 ## Evidências
-<!-- Inclua saída relevante ou imagens; remova dados sensíveis -->
-
-## Checklist de qualidade
-- [ ] A alteração é focada e não remove testes não relacionados.
-- [ ] Executei as verificações pertinentes ou expliquei por que não foi possível.
-- [ ] Não introduzi dependências desnecessárias.
-
-## Checklist de documentação
-- [ ] Atualizei a documentação relacionada.
-- [ ] Referências e links foram verificados.
-- [ ] Identifiquei compatibilidade e efeitos colaterais.
-
-## Verificação de segurança
-- [ ] Não incluí credenciais, tokens, senhas ou dados pessoais.
-- [ ] Os exemplos limitam efeitos colaterais ao ambiente de laboratório.
-- [ ] Atividades de cybersecurity usam somente alvos autorizados e controlados.
+<!-- Saída relevante; remova segredos, dados pessoais e informações identificáveis. -->
 
 ## Compatibilidade
-<!-- Declare versões de Bash/PowerShell e sistemas operacionais relevantes -->
+<!-- Declare sistemas, versões, UID/GID, dependências ou migrações relevantes. -->
+
+## Checklist de segurança
+- [ ] Não adicionei credenciais, tokens, senhas, chaves ou dados pessoais.
+- [ ] Não habilitei modo privilegiado, portas ou mounts desnecessários.
+- [ ] Atualizei a documentação dos riscos, permissões e efeitos no host.
+- [ ] Nenhum arquivo pessoal do usuário foi sobrescrito ou removido.
+
+## Checklist de documentação e qualidade
+- [ ] Atualizei os documentos relacionados.
+- [ ] Executei as verificações pertinentes ou expliquei por que não foi possível.
+- [ ] Mantive o escopo do repositório como infraestrutura de sandbox.

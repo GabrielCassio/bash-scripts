@@ -17,20 +17,20 @@ Os mantenedores confirmarão o recebimento assim que possível, avaliarão o
 impacto e coordenarão uma correção e divulgação responsável. Não há prazo de
 resposta garantido neste momento.
 
-## Práticas de segurança do laboratório
+## Práticas de segurança do sandbox
 
-- Execute exemplos somente em containers e dados de laboratório, salvo quando a
-  atividade exigir explicitamente outro ambiente controlado.
-- Não execute comandos destrutivos no host; revise comandos antes de executá-los.
-- Atividades de cybersecurity devem usar alvos locais/simulados ou sistemas com
-  autorização explícita.
+- Revise scripts e comandos antes de executá-los. Um container não é uma fronteira
+  de segurança absoluta.
+- O container pode acessar a rede externa e modificar arquivos nos diretórios do
+  usuário montados read-write.
+- Não monte diretórios sensíveis, não publique portas nem use modo privilegiado.
+- Não execute código hostil e não monte o socket Docker.
 - Não inclua senhas, tokens, chaves, dados pessoais ou informações
-  identificáveis em código, Issues, logs ou exemplos.
-- Scripts e soluções devem validar entradas e limitar efeitos colaterais ao
-  escopo documentado.
+  identificáveis em código, Issues ou logs.
+- Valide os caminhos usados pelos comandos que executam scripts e limite
+  alterações aos diretórios explicitamente montados.
 - Dependências e imagens devem ser justificadas, atualizadas e avaliadas antes
   de serem adicionadas ou alteradas.
 
-Consulte [docs/environment-setup.md](docs/environment-setup.md) para os limites
-dos containers e [CONTRIBUTING.md](CONTRIBUTING.md) para os critérios de
-contribuição.
+Consulte [docs/architecture.md](docs/architecture.md) para os limites dos
+containers e [CONTRIBUTING.md](CONTRIBUTING.md) para critérios de contribuição.

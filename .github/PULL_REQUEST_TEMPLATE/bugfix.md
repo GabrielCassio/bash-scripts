@@ -1,9 +1,9 @@
 # Correção
 
-- [ ] O problema observado está identificado e reproduzido.
-- [ ] A causa da falha está descrita.
-- [ ] A correção é focada e não altera comportamento não relacionado.
-- [ ] Testes de regressão foram adicionados ou atualizados.
-- [ ] Verificações de qualidade relevantes foram executadas.
-- [ ] Compatibilidade e efeitos colaterais foram avaliados.
-- [ ] A documentação relacionada foi atualizada.
+- [ ] Problema, causa e comportamento esperado estão descritos.
+- [ ] Correção limitada à infraestrutura/comandos/documentação do sandbox.
+- [ ] Teste de regressão ou verificação reproduzível foi adicionado/executado.
+- [ ] Códigos de saída e erros continuam sendo propagados.
+- [ ] Compatibilidade e efeitos em volumes, mounts e permissões foram avaliados.
+- [ ] Nenhum arquivo pessoal do usuário foi sobrescrito ou removido.
+- [ ] Documentação relacionada foi atualizada.

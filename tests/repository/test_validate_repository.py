@@ -2,10 +2,29 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from scripts.validate_repository import find_broken_links
+from scripts.validate_repository import find_broken_links, validate_structure
 
 
 class ValidateRepositoryTests(unittest.TestCase):
+    def test_reports_missing_sandbox_paths(self):
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            errors = validate_structure(Path(temporary_directory))
+
+            self.assertIn("missing required path: README.md", errors)
+            self.assertIn("missing required path: compose.yaml", errors)
+
+    def test_reports_obsolete_educational_templates(self):
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            root = Path(temporary_directory)
+            obsolete = root / ".github/ISSUE_TEMPLATE/exercise_request.yml"
+            obsolete.parent.mkdir(parents=True)
+            obsolete.touch()
+
+            self.assertIn(
+                "obsolete path must be removed: .github/ISSUE_TEMPLATE/exercise_request.yml",
+                validate_structure(root),
+            )
+
     def test_reports_missing_local_markdown_link(self):
         with tempfile.TemporaryDirectory() as temporary_directory:
             root = Path(temporary_directory)

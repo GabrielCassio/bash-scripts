@@ -1,54 +1,68 @@
-.PHONY: bash-up bash-shell bash-down bash-lint bash-format bash-format-check bash-test bash-ci \
-	powershell-up powershell-shell powershell-down powershell-lint powershell-format powershell-test powershell-ci \
-	validate-repository repository-test down
+.PHONY: bash powershell bash-shell powershell-shell up down restart ps logs \
+	bash-run powershell-run bash-test powershell-test bash-lint powershell-lint \
+	bash-format powershell-format lint clean validate-repository repository-test
+
+export SCRIPT
 
 BASH_RUN = docker compose run --rm --no-deps --entrypoint bash bash
 POWERSHELL_RUN = docker compose run --rm --no-deps --entrypoint pwsh powershell
-BASH_FORMAT_RUN = docker compose run --rm --no-deps --user $$(id -u):$$(id -g) --volume "$(CURDIR):/workspace" --entrypoint bash bash
-POWERSHELL_FORMAT_RUN = docker compose run --rm --no-deps --user $$(id -u):$$(id -g) --volume "$(CURDIR):/workspace" --entrypoint pwsh powershell
+
+bash: bash-up
+	docker compose exec bash bash --noprofile --norc -i
+
+powershell: powershell-up
+	docker compose exec powershell pwsh -NoLogo -NoProfile
+
+bash-shell: bash
+
+powershell-shell: powershell
 
 bash-up:
 	docker compose up --build --detach bash
 
-bash-shell:
-	docker compose exec bash bash --noprofile --norc -i
-
-bash-down:
-	docker compose stop bash
-
-bash-lint:
-	$(BASH_RUN) -euc 'find . -type f \( -name "*.sh" -o -name "*.bats" \) -not -path "./.git/*" -print0 | xargs -0 -r shellcheck; find . -type f \( -name "*.sh" -o -name "*.bats" \) -not -path "./.git/*" -print0 | xargs -0 -r shfmt -d -i 2'
-
-bash-format:
-	$(BASH_FORMAT_RUN) -euc 'find . -type f \( -name "*.sh" -o -name "*.bats" \) -not -path "./.git/*" -print0 | xargs -0 -r shfmt -w -i 2'
-
-bash-format-check:
-	$(BASH_RUN) -euc 'find . -type f \( -name "*.sh" -o -name "*.bats" \) -not -path "./.git/*" -print0 | xargs -0 -r shfmt -d -i 2'
-
-bash-test:
-	$(BASH_RUN) -euc 'bats tests/bash'
-
-bash-ci: bash-lint bash-test
-
 powershell-up:
 	docker compose up --build --detach powershell
 
-powershell-shell:
-	docker compose exec powershell pwsh -NoLogo -NoProfile
+up:
+	docker compose up --build --detach
 
-powershell-down:
-	docker compose stop powershell
+down:
+	docker compose down
 
-powershell-lint:
-	$(POWERSHELL_RUN) -NoLogo -NoProfile -Command 'Invoke-ScriptAnalyzer -Path . -Recurse -EnableExit'
+restart:
+	docker compose up --build --detach --force-recreate
 
-powershell-format:
-	$(POWERSHELL_FORMAT_RUN) -NoLogo -NoProfile -File ./environments/scripts/Format-PowerShell.ps1
+ps:
+	docker compose ps
+
+logs:
+	docker compose logs --tail=100 --follow
+
+bash-run:
+	python3 scripts/run_container_script.py bash
+
+powershell-run:
+	python3 scripts/run_container_script.py powershell
+
+bash-test:
+	$(BASH_RUN) -euc 'if find ../tests -type f -name "*.bats" -print -quit | grep -q .; then bats --recursive ../tests; else echo "No Bats tests found; skipping."; fi'
 
 powershell-test:
-	$(POWERSHELL_RUN) -NoLogo -NoProfile -Command 'Invoke-Pester -Path ./tests/powershell -CI'
+	$(POWERSHELL_RUN) -NoLogo -NoProfile -File /opt/sandbox/Invoke-PesterTests.ps1
 
-powershell-ci: powershell-lint powershell-test
+bash-lint:
+	$(BASH_RUN) -euc 'find . ../tests -type f \( -name "*.sh" -o -name "*.bats" \) -print0 | xargs -0 -r shellcheck; find . ../tests -type f \( -name "*.sh" -o -name "*.bats" \) -print0 | xargs -0 -r shfmt -d -i 2'
+
+powershell-lint:
+	$(POWERSHELL_RUN) -NoLogo -NoProfile -Command '$files = @(Get-ChildItem -Path . ../tests -Filter "*.ps1" -File -Recurse -ErrorAction SilentlyContinue); if ($files.Count -gt 0) { Invoke-ScriptAnalyzer -Path $files.FullName -EnableExit } else { Write-Host "No PowerShell scripts found; skipping." }'
+
+bash-format:
+	$(BASH_RUN) -euc 'find . ../tests -type f \( -name "*.sh" -o -name "*.bats" \) -print0 | xargs -0 -r shfmt -w -i 2'
+
+powershell-format:
+	$(POWERSHELL_RUN) -NoLogo -NoProfile -File /opt/sandbox/Format-PowerShell.ps1
+
+lint: bash-lint powershell-lint
 
 validate-repository:
 	docker compose config -q
@@ -57,5 +71,5 @@ validate-repository:
 repository-test:
 	python3 -m unittest discover -s tests/repository -v
 
-down:
+clean:
 	docker compose down

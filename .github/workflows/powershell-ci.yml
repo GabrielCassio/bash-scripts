@@ -12,5 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Analyze and test PowerShell
-        run: make powershell-ci
+      - name: Analyze PowerShell
+        run: make powershell-lint
+      - name: Test PowerShell
+        run: make powershell-test

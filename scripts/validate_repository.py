@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate local Markdown links without third-party dependencies."""
+"""Validate sandbox structure and local Markdown links without dependencies."""
 
 from pathlib import Path
 import re
@@ -7,6 +7,50 @@ from urllib.parse import unquote, urlsplit
 
 
 MARKDOWN_LINK = re.compile(r"!?\[[^\]]+\]\(([^)]+)\)")
+REQUIRED_PATHS = (
+    "README.md",
+    "CONTRIBUTING.md",
+    "SECURITY.md",
+    "CODE_OF_CONDUCT.md",
+    "compose.yaml",
+    "Makefile",
+    "docs/architecture.md",
+    "docs/installation.md",
+    "docs/usage.md",
+    "docs/testing.md",
+    "docs/debugging.md",
+    "docs/troubleshooting.md",
+    "bash/scripts/README.md",
+    "bash/tests/README.md",
+    "powershell/scripts/README.md",
+    "powershell/tests/README.md",
+    "powershell/modules/README.md",
+    ".github/copilot-instructions.md",
+    ".github/workflows/bash-ci.yml",
+    ".github/workflows/powershell-ci.yml",
+    ".github/workflows/repository-validation.yml",
+    ".github/ISSUE_TEMPLATE/bug_report.yml",
+    ".github/ISSUE_TEMPLATE/environment_request.yml",
+    ".github/ISSUE_TEMPLATE/config.yml",
+    ".github/PULL_REQUEST_TEMPLATE.md",
+    ".github/PULL_REQUEST_TEMPLATE/bugfix.md",
+    ".github/PULL_REQUEST_TEMPLATE/environment.md",
+    ".github/PULL_REQUEST_TEMPLATE/documentation.md",
+)
+OBSOLETE_PATHS = (
+    ".github/ISSUE_TEMPLATE/exercise_request.yml",
+    ".github/ISSUE_TEMPLATE/lab_proposal.yml",
+    ".github/PULL_REQUEST_TEMPLATE/exercise.md",
+    ".github/PULL_REQUEST_TEMPLATE/lab.md",
+)
+
+
+def validate_structure(root: Path) -> list[str]:
+    """Return missing required sandbox paths and obsolete educational templates."""
+    root = root.resolve()
+    errors = [f"missing required path: {path}" for path in REQUIRED_PATHS if not (root / path).exists()]
+    errors.extend(f"obsolete path must be removed: {path}" for path in OBSOLETE_PATHS if (root / path).exists())
+    return errors
 
 
 def find_broken_links(root: Path) -> list[str]:
@@ -38,12 +82,12 @@ def find_broken_links(root: Path) -> list[str]:
 
 def main() -> int:
     root = Path(__file__).resolve().parents[1]
-    errors = find_broken_links(root)
+    errors = validate_structure(root) + find_broken_links(root)
     if errors:
         print("\n".join(errors))
         return 1
 
-    print("Repository Markdown links are valid.")
+    print("Sandbox structure and Markdown links are valid.")
     return 0
 
 

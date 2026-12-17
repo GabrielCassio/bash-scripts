@@ -1,5 +1,5 @@
 name: Relatar um bug
-description: Relate um comportamento incorreto ou documentação inconsistente.
+description: Relate um problema no sandbox, nos comandos ou na documentação.
 title: "[Bug]: "
 body:
   - type: markdown
@@ -15,12 +15,14 @@ body:
   - type: dropdown
     id: language
     attributes:
-      label: Linguagem afetada
+      label: Serviço afetado
       options:
         - Bash
         - PowerShell
         - Ambas
-        - Documentação ou infraestrutura
+        - Docker/Compose
+        - Make/CI
+        - Documentação
     validations:
       required: true
   - type: input

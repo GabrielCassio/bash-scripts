@@ -1,70 +1,52 @@
 # Instruções para Copilot
 
-## Arquitetura e escopo
+## Finalidade
 
-- Leia `README.md`, `docs/architecture.md`, `docs/environment-setup.md` e
-  `docs/testing.md` antes de alterar estrutura, comandos ou ambientes.
-- Bash e PowerShell são trilhas independentes; PowerShell 7+ é a versão de
-  referência. Registre diferenças de Windows PowerShell 5.1 quando relevantes.
-- Mantenha conteúdo didático nas áreas correspondentes (`bash/`,
-  `powershell/`, `comparative/`, `labs/` e `projects/`). Não misture soluções com
-  enunciados.
-- Crie somente diretórios com conteúdo útil. Não adicione placeholders vazios.
+- Este repositório é infraestrutura para uma sandbox local de scripts criados
+  pelo usuário, não uma plataforma educacional.
+- Não crie exercícios, desafios, laboratórios, projetos demonstrativos, scripts
+  de treinamento ou soluções de exemplo.
+- Leia `README.md`, `docs/architecture.md`, `docs/installation.md`,
+  `docs/usage.md` e `docs/testing.md` antes de alterar ambiente, comandos ou
+  comportamento.
 
-## Nomenclatura e organização didática
+## Arquitetura
 
-- Use nomes de arquivo descritivos em `kebab-case`.
-- Atribua aos exercícios identificadores estáveis e exclusivos, com prefixo de
-  linguagem e número de módulo (por exemplo, `BAS-01` e `PS-01`). Use o mesmo
-  identificador para exercício equivalente e solução correspondente.
-- Um enunciado deve conter objetivo, contexto, instruções, requisitos,
-  restrições, critérios de aceitação, conceitos, dicas progressivas, validação
-  e referências verificáveis.
-- Quando um conceito puder ser comparado entre as linguagens, mantenha objetivos
-  e critérios equivalentes; documente diferenças inevitáveis de plataforma.
-- Soluções devem permanecer em diretórios próprios, ter testes e não revelar a
-  resposta no enunciado.
+- Mantenha serviços Bash e PowerShell independentes; PowerShell usa Linux e
+  PowerShell 7+. Não simule recursos exclusivos do Windows.
+- Preserve os bind mounts de escopo restrito para scripts/testes do usuário,
+  volumes de home/dados persistentes, usuário sem root e filesystem somente
+  leitura.
+- Não publique portas, não monte o socket Docker e não use modo privilegiado.
+- Não amplie mounts para expor arquivos sensíveis do host. Documente explicitamente
+  riscos de rede e de arquivos montados: containers Docker não são isolamento
+  absoluto.
+- Não execute arquivos do usuário durante o startup. Execução deve ocorrer após
+  comando explícito e propagar o exit code.
+- `make clean` não pode apagar arquivos do usuário nem volumes persistentes.
 
-## Documentação e referências
+## Alterações e documentação
 
-- Documente cada script: propósito, parâmetros/entradas, resultado, efeitos
-  colaterais, compatibilidade e testes.
-- Mantenha comandos e versões documentados consistentes com Dockerfiles, Compose
-  e Makefile; não afirme que comandos foram validados sem executá-los.
-- Prefira fontes oficiais e URLs verificáveis. Não invente referências e não
-  copie material protegido extensamente.
-- Atualize a documentação relacionada a qualquer mudança de comportamento.
+- Preserve scripts pessoais existentes; não sobrescreva ou remova arquivos nas
+  pastas `bash/scripts/`, `bash/tests/`, `powershell/scripts/`,
+  `powershell/tests/` ou `powershell/modules/`.
+- Mantenha nomes descritivos em `kebab-case`, evite diretórios/placeholders
+  vazios e adicione apenas auxiliares necessários à infraestrutura.
+- Mantenha comandos e versões consistentes entre Dockerfiles, Compose, Makefile
+  e documentação.
+- Atualize documentação para mudanças de mounts, permissões, dependências,
+  isolamento, comandos ou compatibilidade.
+- Não declare validações que não foram executadas.
 
-## Segurança
+## Segurança e qualidade
 
-- Execute e documente atividades no escopo do container e do volume `/lab-data`;
-  não modifique o host nem solicite privilégios sem necessidade justificada.
-- Não inclua credenciais, tokens, senhas, chaves, dados pessoais ou segredos em
-  exemplos, testes, documentação ou logs.
-- Cybersecurity é restrita a ambientes locais/simulados e sistemas autorizados.
-- Valide entradas, evite operações destrutivas e explique riscos e efeitos
-  colaterais.
-- Evite dependências novas; quando necessárias, justifique-as e verifique
-  advisories antes de adicioná-las.
-
-## Testes e implementação de soluções
-
-- Para Bash, execute `make bash-ci`; mantenha ShellCheck e shfmt sem erros e
-  cubra comportamento com Bats.
-- Para PowerShell, execute `make powershell-ci`; mantenha PSScriptAnalyzer sem
-  erros e use Pester.
-- Para conteúdo transversal, execute `make validate-repository` e
-  `make repository-test`.
-- Execute os comandos nos containers existentes. Não instale ferramentas
-  globalmente nem adicione outro sistema de lint/build/test sem necessidade.
-- Prefira mudanças pequenas e testes focados; não altere testes não relacionados
-  para contornar falhas.
-
-## Convenções de contribuição
-
-- Siga `CONTRIBUTING.md` e use o template de Issue/Pull Request apropriado.
-- Use mensagens de commit curtas e no imperativo, preferencialmente
-  Conventional Commits (`docs:`, `feat:`, `fix:`, `test:`, `ci:`).
-- Preserve independência de trilhas e equivalência didática; se não houver
-  equivalente razoável na outra linguagem, explique o motivo.
-- Não marque fases ou validações como concluídas até verificar os critérios.
+- Não inclua credenciais, tokens, senhas, chaves, dados pessoais ou segredos.
+- Evite efeitos destrutivos e explique os riscos de comandos que alterem arquivos
+  do host. Valide o caminho de scripts explicitamente executados.
+- Justifique dependências novas e consulte advisories antes de adicioná-las.
+- Use `make bash-test`, `make powershell-test`, `make lint`,
+  `make validate-repository` e `make repository-test` conforme o escopo.
+- Não enfraqueça testes ou lint para contornar falhas; preserve a independência
+  dos dois ambientes.
+- Siga `CONTRIBUTING.md`, templates aplicáveis e mensagens de commit curtas,
+  preferencialmente Conventional Commits.

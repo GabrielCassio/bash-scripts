@@ -1,58 +1,80 @@
-# Shell & PowerShell Laboratory
+# Shell & PowerShell Sandbox
 
-Um laboratório progressivo para estudar Bash e PowerShell por meio de exercícios,
-comparações, laboratórios e projetos executados em ambientes reproduzíveis.
+Um ambiente local e isolado para criar, executar, testar, depurar e experimentar
+scripts Bash e PowerShell. Este repositório fornece infraestrutura e ferramentas;
+os scripts são criados exclusivamente por você.
 
-> **Status:** arquitetura, ambientes e governança implementados. A qualidade está
-> configurada, com validação PowerShell/GitHub Actions ainda pendente.
-> Consulte [docs/testing.md](docs/testing.md) para os comandos disponíveis.
+> **Não é uma plataforma educacional:** não fornecemos exercícios, desafios,
+> laboratórios, projetos demonstrativos ou scripts de treinamento.
 
-## Objetivos
+## Tecnologias
 
-- Aprender Bash e PowerShell 7+ em trilhas independentes, com exercícios
-  equivalentes quando os conceitos permitirem comparação.
-- Praticar em containers isolados, sem executar atividades de laboratório
-  diretamente no sistema hospedeiro.
-- Desenvolver automações com documentação, testes e segurança como requisitos.
+- Docker Engine ou Docker Desktop com Docker Compose v2.
+- GNU Make para os atalhos; Python 3.9+ apenas para a validação do repositório.
+- Debian estável com Bash, ferramentas GNU, ShellCheck, shfmt e Bats.
+- Imagem oficial PowerShell 7+ com Git, ferramentas de diagnóstico, Pester e
+  PSScriptAnalyzer.
 
-## Arquitetura
+## Pré-requisitos e instalação
 
-A organização proposta, as responsabilidades de cada área e as decisões da
-primeira fase estão documentadas em [docs/architecture.md](docs/architecture.md).
-Consulte [docs/environment-setup.md](docs/environment-setup.md) para iniciar e
-acessar os ambientes isolados, e [docs/testing.md](docs/testing.md) para executar
-os testes e verificações de qualidade.
+Instale Docker Compose v2 e GNU Make. Consulte
+[docs/installation.md](docs/installation.md) para instruções por sistema
+operacional. Para compatibilizar permissões de arquivos em Linux/WSL, defina
+`SANDBOX_UID` e `SANDBOX_GID` com seus IDs (o padrão é `1000:1000`).
 
-```text
-conteúdo didático ──> laboratórios e projetos
-        │                       │
-        └── Bash / PowerShell ──┘
-                    │
-          ambientes isolados
-                    │
-       testes e validação estática
+## Uso rápido
+
+```sh
+make bash          # abre o terminal Bash
+make powershell    # abre o terminal PowerShell
+make up            # inicia ambos em segundo plano
+make ps
+make down
 ```
 
-## Roadmap de implementação
+Crie seus próprios arquivos em `bash/scripts/` ou `powershell/scripts/`; eles
+ficam no host e persistem. Os containers não executam scripts automaticamente.
+Execute um arquivo explicitamente:
 
-1. **Concluído — Arquitetura:** estrutura e responsabilidades do repositório.
-2. **Concluído — Infraestrutura:** ambientes Docker independentes e comandos comuns.
-3. **Implementado — Qualidade:** ferramentas, testes básicos e workflows; a execução
-   de Actions pode depender de aprovação do mantenedor e o build PowerShell exige
-   acesso à PowerShell Gallery.
-4. **Concluído — Governança:** guias, políticas e templates do GitHub.
-5. **Próximo — Conteúdo didático:** fundamentos e exercícios equivalentes.
-6. **Pendente — Prática aplicada:** laboratórios e projetos graduais.
-7. **Pendente — Validação final:** ambientes, fluxos, links e documentação.
+```sh
+make bash-run SCRIPT=meu-script.sh
+make powershell-run SCRIPT=meu-script.ps1
+```
 
-As fases são implementadas e validadas incrementalmente; a estrutura planejada
-não implica que componentes ainda não listados estejam disponíveis. Consulte
-[CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) e
-[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) para colaborar com o projeto.
+Os caminhos devem ser relativos a seus respectivos diretórios de scripts e usar
+a extensão correta. A validação impede caminhos absolutos e travessia para fora
+da pasta.
 
-## Acompanhamento
+## Testes e análise
 
-O acompanhamento é manual, com checklists Markdown planejados por módulo.
-Consulte [docs/architecture.md](docs/architecture.md) para a arquitetura,
-[docs/contribution-guide.md](docs/contribution-guide.md) para o fluxo de revisão
-e [docs/conventions.md](docs/conventions.md) para padrões de conteúdo.
+```sh
+make bash-test
+make powershell-test
+make lint
+make validate-repository
+make repository-test
+```
+
+Os alvos de testes não falham se não houver testes do usuário. Consulte
+[docs/usage.md](docs/usage.md) e [docs/testing.md](docs/testing.md) para todos os
+comandos.
+
+## Arquitetura e segurança
+
+Os serviços `bash` e `powershell` são independentes, executam como usuário sem
+root, usam filesystem raiz somente leitura e recebem apenas seus diretórios de
+scripts/testes como volumes editáveis do host. Cada serviço tem volumes de home
+e dados persistentes próprios, redes separadas e nenhuma porta publicada. Docker
+limita o ambiente, mas não é isolamento absoluto; comandos arbitrários podem
+acessar a rede externa e dados montados no container. Revise cuidadosamente os
+arquivos e comandos executados.
+
+Consulte [docs/architecture.md](docs/architecture.md),
+[docs/debugging.md](docs/debugging.md) e
+[docs/troubleshooting.md](docs/troubleshooting.md).
+
+## Governança
+
+Leia [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) e
+[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). As instruções do Copilot estão em
+`.github/copilot-instructions.md`.

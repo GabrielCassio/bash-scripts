@@ -1,50 +1,36 @@
 # Testes e qualidade
 
-## Comandos
+Os comandos rodam as ferramentas dentro dos containers e procuram arquivos
+somente nas pastas de script/teste do usuário. Não precisam de diretórios ou
+testes fornecidos pelo repositório e retornam sucesso com aviso quando não há
+arquivos compatíveis.
 
-Execute os comandos na raiz do repositório. As ferramentas de cada linguagem
-rodam no container correspondente; não é necessário instalá-las no host.
-
-| Comando | Resultado |
+| Comando | Ação |
 | --- | --- |
-| `make bash-lint` | Executa ShellCheck e verifica o estilo dos arquivos `.sh` e `.bats` com shfmt. |
-| `make bash-format` | Formata arquivos `.sh` e `.bats` com shfmt. |
-| `make bash-format-check` | Verifica o formato Bash e Bats sem alterar arquivos. |
-| `make bash-test` | Executa os testes Bats em `tests/bash/`. |
-| `make bash-ci` | Executa análise estática e testes Bash. |
-| `make powershell-lint` | Executa PSScriptAnalyzer nos arquivos `.ps1` do repositório. |
-| `make powershell-format` | Formata arquivos `.ps1` usando `Invoke-Formatter`. |
-| `make powershell-test` | Executa os testes Pester em `tests/powershell/`. |
-| `make powershell-ci` | Executa análise estática e testes PowerShell. |
-| `make validate-repository` | Valida Compose e links locais em Markdown. |
-| `make repository-test` | Testa o validador de links usando `unittest`. |
+| `make bash-test` | Executa arquivos `*.bats` em `bash/tests/`. |
+| `make powershell-test` | Executa arquivos `*.Tests.ps1` em `powershell/tests/`. |
+| `make bash-lint` | ShellCheck e shfmt em `.sh` e `.bats` de scripts/testes Bash. |
+| `make powershell-lint` | PSScriptAnalyzer nos `.ps1` de scripts/testes PowerShell. |
+| `make bash-format` | Formata `.sh` e `.bats` nas pastas Bash montadas. |
+| `make powershell-format` | Formata `.ps1` em scripts/testes PowerShell. |
+| `make lint` | Executa os dois linters. |
 
-Os comandos `make bash-format` e `make powershell-format` modificam arquivos do
-projeto e devem ser usados intencionalmente; revise o diff depois de executá-los.
-Somente esses comandos montam o repositório com escrita no container, usando o
-UID/GID do usuário do host. Os comandos de lint e teste mantêm o mount somente
-leitura e não alteram o código do host.
+Formatadores modificam os arquivos nos bind mounts do host. Os alvos de lint e
+teste não os alteram. Revise o diff depois de formatar.
 
-`make validate-repository` e `make repository-test` também usam Python 3.9+ no
-host para verificar links locais e testar o validador. Python não é necessário
-para os containers ou para os testes de Bash/PowerShell.
+ShellCheck, shfmt e Bats são instalados via pacotes Debian no build Bash. Pester
+5.7.1 e PSScriptAnalyzer 1.24.0 são instalados da PowerShell Gallery durante o
+build PowerShell. Se a Gallery estiver inacessível, o build PowerShell e os
+targets correspondentes não poderão concluir. Nenhum teste educacional é
+fornecido: os testes versionados apenas verificam a disponibilidade do toolchain.
 
-## Ferramentas e escopo atual
+## GitHub Actions
 
-O ambiente Bash instala ShellCheck, shfmt e Bats a partir dos pacotes Debian.
-O ambiente PowerShell instala Pester 5.7.1 e PSScriptAnalyzer 1.24.0 da
-PowerShell Gallery; `Invoke-Formatter` vem com PSScriptAnalyzer. Os testes atuais
-são verificações de fumaça para confirmar a disponibilidade dos shells e
-ferramentas; os testes de scripts didáticos serão adicionados junto com os
-próprios exemplos nas fases de conteúdo.
+`bash-ci.yml`, `powershell-ci.yml` e `repository-validation.yml` verificam as
+respectivas ferramentas, Compose, documentação, formulários e templates em
+Pull Requests e pushes. Os jobs de linguagem usam os mesmos alvos Make e imagens
+do ambiente local.
 
-Os workflows `bash-ci.yml`, `powershell-ci.yml` e
-`repository-validation.yml` executam os respectivos comandos em Pull Requests e
-pushes. Todos usam permissões somente de leitura para o conteúdo do repositório.
-
-## Execução local
-
-Os workflows usam Docker Compose e GNU Make no runner Linux. Para reproduzir as
-verificações, instale Docker com Compose v2 e GNU Make no host e execute os
-comandos acima. Consulte [environment-setup.md](environment-setup.md) para os
-pré-requisitos e limitações de Windows/macOS.
+`make validate-repository` requer Python 3.9+ no host; `make repository-test`
+executa testes unitários do validador. Consulte [installation.md](installation.md)
+para requisitos do host.

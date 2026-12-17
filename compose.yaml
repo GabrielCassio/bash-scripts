@@ -2,16 +2,29 @@ services:
   bash:
     build:
       context: ./environments/docker/bash
-    working_dir: /workspace
+      args:
+        SANDBOX_UID: ${SANDBOX_UID:-1000}
+        SANDBOX_GID: ${SANDBOX_GID:-1000}
+    working_dir: /workspace/bash/scripts
+    user: "${SANDBOX_UID:-1000}:${SANDBOX_GID:-1000}"
+    init: true
+    stdin_open: true
+    tty: true
+    restart: unless-stopped
     read_only: true
     tmpfs:
       - /tmp
+    environment:
+      HOME: /home/sandbox
+      PATH: /home/sandbox/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
     security_opt:
       - no-new-privileges:true
     cap_drop:
       - ALL
     volumes:
-      - ./:/workspace:ro
+      - ./bash/scripts:/workspace/bash/scripts
+      - ./bash/tests:/workspace/bash/tests
+      - bash-home:/home/sandbox
       - bash-lab-data:/lab-data
     networks:
       - bash-network
@@ -19,22 +32,40 @@ services:
   powershell:
     build:
       context: ./environments/docker/powershell
-    working_dir: /workspace
+      args:
+        SANDBOX_UID: ${SANDBOX_UID:-1000}
+        SANDBOX_GID: ${SANDBOX_GID:-1000}
+    working_dir: /workspace/powershell/scripts
+    user: "${SANDBOX_UID:-1000}:${SANDBOX_GID:-1000}"
+    init: true
+    stdin_open: true
+    tty: true
+    restart: unless-stopped
     read_only: true
     tmpfs:
       - /tmp
+    environment:
+      HOME: /home/sandbox
+      USERPROFILE: /home/sandbox
     security_opt:
       - no-new-privileges:true
     cap_drop:
       - ALL
     volumes:
-      - ./:/workspace:ro
+      - ./powershell/scripts:/workspace/powershell/scripts
+      - ./powershell/tests:/workspace/powershell/tests
+      - ./powershell/modules:/workspace/powershell/modules
+      - ./environments/scripts/Invoke-PesterTests.ps1:/opt/sandbox/Invoke-PesterTests.ps1:ro
+      - ./environments/scripts/Format-PowerShell.ps1:/opt/sandbox/Format-PowerShell.ps1:ro
+      - powershell-home:/home/sandbox
       - powershell-lab-data:/lab-data
     networks:
       - powershell-network
 
 volumes:
+  bash-home:
   bash-lab-data:
+  powershell-home:
   powershell-lab-data:
 
 networks:

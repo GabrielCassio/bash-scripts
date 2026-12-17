@@ -1,4 +1,4 @@
-Describe 'PowerShell quality toolchain' {
+Describe 'PowerShell sandbox toolchain' {
     It 'runs on PowerShell 7 or newer' {
         $PSVersionTable.PSVersion.Major | Should -BeGreaterOrEqual 7
     }
