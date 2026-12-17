@@ -1,0 +1,42 @@
+services:
+  bash:
+    build:
+      context: ./environments/docker/bash
+    working_dir: /workspace
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    volumes:
+      - ./:/workspace:ro
+      - bash-lab-data:/lab-data
+    networks:
+      - bash-network
+
+  powershell:
+    build:
+      context: ./environments/docker/powershell
+    working_dir: /workspace
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    volumes:
+      - ./:/workspace:ro
+      - powershell-lab-data:/lab-data
+    networks:
+      - powershell-network
+
+volumes:
+  bash-lab-data:
+  powershell-lab-data:
+
+networks:
+  bash-network:
+  powershell-network:

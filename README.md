@@ -3,8 +3,8 @@
 Um laboratório progressivo para estudar Bash e PowerShell por meio de exercícios,
 comparações, laboratórios e projetos executados em ambientes reproduzíveis.
 
-> **Status:** fase de arquitetura. Os ambientes, trilhas e ferramentas de
-> validação ainda serão implementados nas próximas fases.
+> **Status:** ambientes isolados implementados. Testes automatizados e
+> ferramentas de validação serão adicionados nas próximas fases.
 
 ## Objetivos
 
@@ -18,6 +18,8 @@ comparações, laboratórios e projetos executados em ambientes reproduzíveis.
 
 A organização proposta, as responsabilidades de cada área e as decisões da
 primeira fase estão documentadas em [docs/architecture.md](docs/architecture.md).
+Consulte [docs/environment-setup.md](docs/environment-setup.md) para iniciar e
+acessar os ambientes isolados.
 
 ```text
 conteúdo didático ──> laboratórios e projetos

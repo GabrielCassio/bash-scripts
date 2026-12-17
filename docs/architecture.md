@@ -1,12 +1,12 @@
 # Arquitetura do Shell & PowerShell Laboratory
 
-## Escopo desta fase
+## Escopo e status
 
-O repositório parte de um README mínimo e de uma licença MIT; ainda não há
-scripts, dependências, testes, containers ou workflows de qualidade. Este
-documento define a estrutura e as fronteiras de responsabilidade antes da
-implementação desses componentes. A árvore abaixo é o destino arquitetural,
-não uma afirmação de que todos os arquivos já existem.
+O repositório partiu de um README mínimo e de uma licença MIT, sem scripts,
+dependências, testes, containers ou workflows de qualidade. A estrutura e as
+fronteiras abaixo foram definidas na fase de arquitetura e orientam as próximas
+implementações. A árvore é o destino arquitetural, não uma afirmação de que
+todos os arquivos já existem.
 
 ## Estrutura proposta
 
@@ -133,11 +133,11 @@ comparável; diferenças de plataforma serão declaradas em vez de escondidas.
 
 ## Sequência e critérios de passagem
 
-1. **Arquitetura (atual):** confirmar escopo, árvore e fronteiras antes de criar a
-   infraestrutura.
-2. **Infraestrutura:** iniciar e encerrar cada container independentemente,
-   executar comandos e testes em cada um e verificar que os volumes apontam para
-   diretórios de laboratório.
+1. **Arquitetura (concluída):** confirmar escopo, árvore e fronteiras antes de
+   criar a infraestrutura.
+2. **Infraestrutura (implementada):** iniciar e encerrar cada container
+   independentemente, executar comandos e verificar que o código é somente para
+   leitura e que os volumes de dados persistem.
 3. **Qualidade:** instalar ferramentas por mecanismos reproduzíveis e validar
    workflows em Pull Requests e commits.
 4. **Governança:** alinhar guias e templates com os comandos efetivamente
@@ -149,5 +149,6 @@ comparável; diferenças de plataforma serão declaradas em vez de escondidas.
    links, referências e consistência documental.
 
 Uma fase não deve ser declarada concluída até que seus critérios tenham sido
-verificados. Esta fase é documental: a validação de containers, ferramentas e
-workflows está pendente das fases correspondentes.
+verificados. A infraestrutura foi validada com builds e execução local dos dois
+containers; instalação de ferramentas de qualidade, testes automatizados e
+workflows permanece pendente das fases correspondentes.
