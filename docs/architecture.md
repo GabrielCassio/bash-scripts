@@ -138,9 +138,10 @@ comparável; diferenças de plataforma serão declaradas em vez de escondidas.
 2. **Infraestrutura (implementada):** iniciar e encerrar cada container
    independentemente, executar comandos e verificar que o código é somente para
    leitura e que os volumes de dados persistem.
-3. **Qualidade:** configurar análise estática, testes básicos e workflows
-   independentes para Bash, PowerShell e validação do repositório. Conteúdo
-   didático e testes associados continuam para as fases seguintes.
+3. **Qualidade (implementação em validação):** configurar análise estática,
+   testes básicos e workflows independentes para Bash, PowerShell e validação
+   do repositório. Conteúdo didático e testes associados continuam para as
+   fases seguintes.
 4. **Governança:** alinhar guias e templates com os comandos efetivamente
    disponíveis.
 5. **Conteúdo:** começar pelos fundamentos; cada exemplo executável deve ter

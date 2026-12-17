@@ -17,13 +17,13 @@ bash-down:
 	docker compose stop bash
 
 bash-lint:
-	$(BASH_RUN) -euc 'find bash tests/bash -type f -name "*.sh" -print0 | xargs -0 -r shellcheck; find bash tests/bash -type f -name "*.sh" -print0 | xargs -0 -r shfmt -d -i 2'
+	$(BASH_RUN) -euc 'find . -type f \( -name "*.sh" -o -name "*.bats" \) -not -path "./.git/*" -print0 | xargs -0 -r shellcheck; find . -type f \( -name "*.sh" -o -name "*.bats" \) -not -path "./.git/*" -print0 | xargs -0 -r shfmt -d -i 2'
 
 bash-format:
-	$(BASH_FORMAT_RUN) -euc 'find bash tests/bash -type f -name "*.sh" -print0 | xargs -0 -r shfmt -w -i 2'
+	$(BASH_FORMAT_RUN) -euc 'find . -type f \( -name "*.sh" -o -name "*.bats" \) -not -path "./.git/*" -print0 | xargs -0 -r shfmt -w -i 2'
 
 bash-format-check:
-	$(BASH_RUN) -euc 'find bash tests/bash -type f -name "*.sh" -print0 | xargs -0 -r shfmt -d -i 2'
+	$(BASH_RUN) -euc 'find . -type f \( -name "*.sh" -o -name "*.bats" \) -not -path "./.git/*" -print0 | xargs -0 -r shfmt -d -i 2'
 
 bash-test:
 	$(BASH_RUN) -euc 'bats tests/bash'
@@ -40,7 +40,7 @@ powershell-down:
 	docker compose stop powershell
 
 powershell-lint:
-	$(POWERSHELL_RUN) -NoLogo -NoProfile -Command 'Invoke-ScriptAnalyzer -Path . -Recurse -Include *.ps1 -EnableExit'
+	$(POWERSHELL_RUN) -NoLogo -NoProfile -Command 'Invoke-ScriptAnalyzer -Path . -Recurse -EnableExit'
 
 powershell-format:
 	$(POWERSHELL_FORMAT_RUN) -NoLogo -NoProfile -File ./environments/scripts/Format-PowerShell.ps1

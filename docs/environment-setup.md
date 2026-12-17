@@ -48,9 +48,9 @@ Na raiz do repositório:
 serviços. Remover os volumes apaga permanentemente os dados persistidos; não
 execute `docker compose down --volumes` se quiser preservá-los.
 
-## Limites atuais
+## Ferramentas de qualidade
 
-Esta fase entrega apenas shells isolados e volumes persistentes. Ferramentas de
-análise estática, testes automatizados e workflows serão configurados na fase de
-qualidade; por isso, ainda não há comandos `make test` ou execução de testes nos
-containers.
+O container Bash inclui ShellCheck, shfmt e Bats. O container PowerShell instala
+Pester 5.7.1 e PSScriptAnalyzer 1.24.0 durante o build, exigindo acesso à
+PowerShell Gallery. Consulte [testing.md](testing.md) para os comandos de
+análise, formatação e testes.

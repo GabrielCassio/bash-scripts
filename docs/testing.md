@@ -7,9 +7,9 @@ rodam no container correspondente; não é necessário instalá-las no host.
 
 | Comando | Resultado |
 | --- | --- |
-| `make bash-lint` | Executa ShellCheck e verifica o estilo dos arquivos `.sh` com shfmt. |
-| `make bash-format` | Formata arquivos `.sh` com shfmt, dentro do container Bash. |
-| `make bash-format-check` | Verifica o formato Bash sem alterar arquivos. |
+| `make bash-lint` | Executa ShellCheck e verifica o estilo dos arquivos `.sh` e `.bats` com shfmt. |
+| `make bash-format` | Formata arquivos `.sh` e `.bats` com shfmt. |
+| `make bash-format-check` | Verifica o formato Bash e Bats sem alterar arquivos. |
 | `make bash-test` | Executa os testes Bats em `tests/bash/`. |
 | `make bash-ci` | Executa análise estática e testes Bash. |
 | `make powershell-lint` | Executa PSScriptAnalyzer nos arquivos `.ps1` do repositório. |
@@ -33,9 +33,10 @@ para os containers ou para os testes de Bash/PowerShell.
 
 O ambiente Bash instala ShellCheck, shfmt e Bats a partir dos pacotes Debian.
 O ambiente PowerShell instala Pester 5.7.1 e PSScriptAnalyzer 1.24.0 da
-PowerShell Gallery; `Invoke-Formatter` vem com PSScriptAnalyzer. Os testes atuais são verificações de fumaça para confirmar a
-disponibilidade dos shells e ferramentas; os testes de scripts didáticos serão
-adicionados junto com os próprios exemplos nas fases de conteúdo.
+PowerShell Gallery; `Invoke-Formatter` vem com PSScriptAnalyzer. Os testes atuais
+são verificações de fumaça para confirmar a disponibilidade dos shells e
+ferramentas; os testes de scripts didáticos serão adicionados junto com os
+próprios exemplos nas fases de conteúdo.
 
 Os workflows `bash-ci.yml`, `powershell-ci.yml` e
 `repository-validation.yml` executam os respectivos comandos em Pull Requests e

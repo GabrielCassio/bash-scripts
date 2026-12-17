@@ -3,8 +3,8 @@
 Um laboratório progressivo para estudar Bash e PowerShell por meio de exercícios,
 comparações, laboratórios e projetos executados em ambientes reproduzíveis.
 
-> **Status:** ambientes isolados implementados. Testes automatizados e
-> ferramentas de validação serão adicionados nas próximas fases.
+> **Status:** ambientes isolados e verificações de qualidade em implementação.
+> Consulte [docs/testing.md](docs/testing.md) para os comandos disponíveis.
 
 ## Objetivos
 
