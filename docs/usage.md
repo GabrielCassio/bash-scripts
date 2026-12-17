@@ -28,8 +28,9 @@ processo de espera do container não executa scripts do usuário.
 
 O `SCRIPT` precisa ser relativo, ficar dentro da pasta de scripts da linguagem e
 ter a extensão correspondente. Caminhos absolutos, `..`, symlinks que escapam da
-pasta e arquivos inexistentes são recusados. Os códigos de saída do script são
-propagados ao Make.
+pasta e arquivos inexistentes são recusados. O runner preserva o código de saída
+do script; quando ele falha, o GNU Make retorna um código diferente de zero
+(normalmente `2`) para indicar que a receita falhou.
 
 ## Docker Compose direto
 

@@ -1,4 +1,4 @@
-.PHONY: bash powershell bash-shell powershell-shell up down restart ps logs \
+.PHONY: bash powershell bash-shell powershell-shell bash-up powershell-up up down restart ps logs \
 	bash-run powershell-run bash-test powershell-test bash-lint powershell-lint \
 	bash-format powershell-format lint clean validate-repository repository-test
 
