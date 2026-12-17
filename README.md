@@ -19,7 +19,8 @@ comparações, laboratórios e projetos executados em ambientes reproduzíveis.
 A organização proposta, as responsabilidades de cada área e as decisões da
 primeira fase estão documentadas em [docs/architecture.md](docs/architecture.md).
 Consulte [docs/environment-setup.md](docs/environment-setup.md) para iniciar e
-acessar os ambientes isolados.
+acessar os ambientes isolados, e [docs/testing.md](docs/testing.md) para executar
+os testes e verificações de qualidade.
 
 ```text
 conteúdo didático ──> laboratórios e projetos
