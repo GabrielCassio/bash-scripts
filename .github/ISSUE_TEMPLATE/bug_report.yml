@@ -1,0 +1,56 @@
+name: Relatar um bug
+description: Relate um problema no sandbox, nos comandos ou na documentação.
+title: "[Bug]: "
+body:
+  - type: markdown
+    attributes:
+      value: Obrigado por relatar o problema. Não inclua senhas, tokens ou dados pessoais.
+  - type: textarea
+    id: description
+    attributes:
+      label: Descrição do problema
+      description: O que está acontecendo?
+    validations:
+      required: true
+  - type: dropdown
+    id: language
+    attributes:
+      label: Serviço afetado
+      options:
+        - Bash
+        - PowerShell
+        - Ambas
+        - Docker/Compose
+        - Make/CI
+        - Documentação
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Ambiente e versão
+      description: Inclua sistema operacional, versão da linguagem e Docker quando relevante.
+      placeholder: "Linux, Bash 5.2, Docker Engine ..."
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Passos para reprodução
+      placeholder: "1. ...\n2. ..."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Comportamento esperado
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Logs e evidências
+      description: Remova segredos, dados pessoais e informações identificáveis antes de enviar.
+      render: text
+    validations:
+      required: false
